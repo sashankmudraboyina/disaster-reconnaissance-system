@@ -1,0 +1,14 @@
+[package]
+name = "swarm_recon"
+version = "0.2.0"
+edition = "2021"
+description = "Decentralized Swarm Reconnaissance in Disaster Zones (Rust + Zenoh + Gazebo Harmonic)"
+
+[dependencies]
+zenoh = { version = "1.10.1", default-features = false, features = ["transport_tcp", "transport_udp", "transport_unixsock-stream", "transport_multilink"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "swarm_recon"
+path = "src/main.rs"

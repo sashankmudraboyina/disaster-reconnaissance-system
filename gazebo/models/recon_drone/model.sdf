@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+    <model name="recon_drone">
+      <pose>0.00 0.00 0.20 0 0 0</pose>
+      <link name="base_link">
+        <gravity>false</gravity>
+        <inertial>
+          <mass>1.2</mass>
+          <inertia>
+            <ixx>0.03</ixx><iyy>0.03</iyy><izz>0.05</izz>
+          </inertia>
+        </inertial>
+        <collision name="body_col">
+          <geometry><cylinder><radius>0.45</radius><length>0.22</length></cylinder></geometry>
+        </collision>
+        <visual name="chassis_vis">
+          <geometry><box><size>0.42 0.42 0.14</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.20 0.24 0.30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="beacon_vis">
+          <pose>0 0 0.11 0 0 0</pose>
+          <geometry><sphere><radius>0.11</radius></sphere></geometry>
+          <material>
+            <ambient>0.0 1.0 1.0 1.0</ambient>
+            <diffuse>0.0 1.0 1.0 1.0</diffuse>
+            <emissive>0.0 1.0 1.0 1.0</emissive>
+          </material>
+        </visual>
+        <visual name="arm_fl"><pose>0.22 0.22 0 0 0 0.785</pose><geometry><box><size>0.45 0.05 0.04</size></box></geometry><material><diffuse>0.3 0.3 0.35 1</diffuse></material></visual>
+        <visual name="arm_fr"><pose>0.22 -0.22 0 0 0 -0.785</pose><geometry><box><size>0.45 0.05 0.04</size></box></geometry><material><diffuse>0.3 0.3 0.35 1</diffuse></material></visual>
+        <visual name="rotor_1"><pose>0.36 0.36 0.04 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.02</length></cylinder></geometry><material><diffuse>0.0 1.0 1.0 1.0</diffuse></material></visual>
+        <visual name="rotor_2"><pose>-0.36 0.36 0.04 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.02</length></cylinder></geometry><material><diffuse>0.0 1.0 1.0 1.0</diffuse></material></visual>
+        <visual name="rotor_3"><pose>0.36 -0.36 0.04 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.02</length></cylinder></geometry><material><diffuse>0.0 1.0 1.0 1.0</diffuse></material></visual>
+        <visual name="rotor_4"><pose>-0.36 -0.36 0.04 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>0.02</length></cylinder></geometry><material><diffuse>0.0 1.0 1.0 1.0</diffuse></material></visual>
+        <sensor name="lidar_2d" type="gpu_lidar">
+          <pose>0 0 0.08 0 0 0</pose>
+          <topic>/model/recon_drone/scan</topic>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan><horizontal><samples>120</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+            <range><min>0.4</min><max>8.0</max><resolution>0.05</resolution></range>
+          </lidar>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+        </sensor>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/model/recon_drone/cmd_vel</topic>
+        <initial_linear>0 0 0</initial_linear>
+        <initial_angular>0 0 0</initial_angular>
+      </plugin>
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <update_frequency>20</update_frequency>
+      </plugin>
+    </model>
+</sdf>
