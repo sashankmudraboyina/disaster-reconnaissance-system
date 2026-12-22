@@ -2,3 +2,7 @@
 *.rs.bk
 *.swp
 .DS_Store
+*.pptx
+*.pdf
+.~lock.*
+*.tmp
